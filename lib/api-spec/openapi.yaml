@@ -1,0 +1,252 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: leads
+    description: Customer inquiries
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /lead:
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Submit a towing or roadside-assistance request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Request accepted for delivery
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadSubmission"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Email delivery is configured but unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /send-lead:
+    post:
+      operationId: createAquaburLead
+      tags: [leads]
+      summary: Submit an AquaBur55 drilling estimate request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AquaburLeadInput"
+      responses:
+        "201":
+          description: Request accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AquaburLeadSubmission"
+        "400":
+          description: Invalid request or estimate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Configured email delivery is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    LeadInput:
+      type: object
+      additionalProperties: false
+      required:
+        - phone
+        - vehicleType
+        - locationType
+        - area
+        - distanceKm
+        - lockedWheels
+        - extras
+        - estimatedPrice
+        - message
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 7
+          maxLength: 30
+        vehicleType:
+          type: string
+          enum: [sedan, crossover, suv, minibus, special]
+        locationType:
+          type: string
+          enum: [district, highway]
+        area:
+          type: string
+          minLength: 1
+          maxLength: 120
+        distanceKm:
+          type: number
+          minimum: 0
+          maximum: 1000
+        lockedWheels:
+          type: boolean
+        extras:
+          type: array
+          maxItems: 3
+          items:
+            type: string
+            enum: [warmup, fuel]
+        estimatedPrice:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        message:
+          type: string
+          maxLength: 2000
+        latitude:
+          type: ["number", "null"]
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: ["number", "null"]
+          minimum: -180
+          maximum: 180
+        mapUrl:
+          type: ["string", "null"]
+          maxLength: 500
+    LeadSubmission:
+      type: object
+      required: [accepted, delivery, message]
+      properties:
+        accepted:
+          type: boolean
+        delivery:
+          type: string
+          enum: [email, demo_log]
+        message:
+          type: string
+    AquaburLeadInput:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - phone
+        - district
+        - depth
+        - pipe
+        - options
+        - estimatedPrice
+        - contactMethod
+        - privacyAccepted
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        phone:
+          type: string
+          minLength: 7
+          maxLength: 30
+        district:
+          type: string
+          enum:
+            - pushkino-podgorodka
+            - druzhino-luzino
+            - nadezhdino-chernoluchye
+            - rostovka-syropyatsky
+            - amur-kirovskii
+            - ust-zaostrovka-irtyshsky
+        depth:
+          type: integer
+          minimum: 15
+          maximum: 80
+        pipe:
+          type: string
+          enum: [pvc125, double]
+        options:
+          type: array
+          maxItems: 3
+          uniqueItems: true
+          items:
+            type: string
+            enum: [pump, caisson, summer]
+        estimatedPrice:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        contactMethod:
+          type: string
+          enum: [max, email]
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        privacyAccepted:
+          type: boolean
+        website_url:
+          type: string
+          maxLength: 200
+    AquaburLeadSubmission:
+      type: object
+      required: [accepted, delivery, message, maxMessage, maxContactUrl]
+      properties:
+        accepted:
+          type: boolean
+        delivery:
+          type: string
+          enum: [email, demo_log]
+        message:
+          type: string
+        maxMessage:
+          type: string
+        maxContactUrl:
+          type: ["string", "null"]
+    ApiError:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+

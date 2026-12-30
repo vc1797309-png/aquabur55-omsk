@@ -1,0 +1,651 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* LIGHT MODE */
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  --background: red; /*replace with H S L */
+
+  --foreground: red; /*replace with H S L */
+
+  --border: red; /*replace with H S L */
+
+  --card: red; /*replace with H S L */
+
+  --card-foreground: red; /*replace with H S L */
+
+  --card-border: red; /*replace with H S L */
+
+  --sidebar: red; /*replace with H S L */
+
+  --sidebar-foreground: red; /*replace with H S L */
+
+  --sidebar-border: red; /*replace with H S L */
+
+  --sidebar-primary: red; /*replace with H S L */
+
+  --sidebar-primary-foreground: red; /*replace with H S L */
+
+  --sidebar-accent: red; /*replace with H S L */
+
+  --sidebar-accent-foreground: red; /*replace with H S L */
+
+  --sidebar-ring: red; /*replace with H S L */
+
+  --popover: red; /*replace with H S L */
+
+  --popover-foreground: red; /*replace with H S L */
+
+  --popover-border: red; /*replace with H S L */
+
+  --primary: red; /*replace with H S L */
+
+  --primary-foreground: red; /*replace with H S L */
+
+  --secondary: red; /*replace with H S L */
+
+  --secondary-foreground: red; /*replace with H S L */
+
+  --muted: red; /*replace with H S L */
+
+  --muted-foreground: red; /*replace with H S L */
+
+  --accent: red; /*replace with H S L */
+
+  --accent-foreground: red; /*replace with H S L */
+
+  --destructive: red; /*replace with H S L */
+
+  --destructive-foreground: red; /*replace with H S L */
+
+  --input: red; /*replace with H S L */
+  --ring: red; /*replace with H S L */
+  --chart-1: red; /*replace with H S L */
+  --chart-2: red; /*replace with H S L */
+  --chart-3: red; /*replace with H S L */
+  --chart-4: red; /*replace with H S L */
+  --chart-5: red; /*replace with H S L */
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: 0.5rem; /* 8px */
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */
+  --shadow-sm:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-md:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-lg:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-xl:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) /
+      alpha
+  );
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s
+      calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+}
+
+.dark {
+  --button-outline: rgba(255, 255, 255, 0.1);
+  --badge-outline: rgba(255, 255, 255, 0.05);
+
+  --opaque-button-border-intensity: 9; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.09);
+
+  --background: red; /*replace with H S L */
+
+  --foreground: red; /*replace with H S L */
+
+  --border: red; /*replace with H S L */
+
+  --card: red; /*replace with H S L */
+
+  --card-foreground: red; /*replace with H S L */
+
+  --card-border: red; /*replace with H S L */
+
+  --sidebar: red; /*replace with H S L */
+
+  --sidebar-foreground: red; /*replace with H S L */
+
+  --sidebar-border: red; /*replace with H S L */
+
+  --sidebar-primary: red; /*replace with H S L */
+
+  --sidebar-primary-foreground: red; /*replace with H S L */
+
+  --sidebar-accent: red; /*replace with H S L */
+
+  --sidebar-accent-foreground: red; /*replace with H S L */
+
+  --sidebar-ring: red; /*replace with H S L */
+
+  --popover: red; /*replace with H S L */
+
+  --popover-foreground: red; /*replace with H S L */
+
+  --popover-border: red; /*replace with H S L */
+
+  --primary: red; /*replace with H S L */
+
+  --primary-foreground: red; /*replace with H S L */
+
+  --secondary: red; /*replace with H S L */
+
+  --secondary-foreground: red; /*replace with H S L */
+
+  --muted: red; /*replace with H S L */
+
+  --muted-foreground: red; /*replace with H S L */
+
+  --accent: red; /*replace with H S L */
+
+  --accent-foreground: red; /*replace with H S L */
+
+  --destructive: red; /*replace with H S L */
+
+  --destructive-foreground: red; /*replace with H S L */
+
+  /* Used as the border around inputs. Dark mode: Should be a border that is light enough to have high contrast when rendered on a --card background. More contrast than standard --border */
+  --input: red; /*replace with H S L */
+  --ring: red; /*replace with H S L */
+  --chart-1: red; /*replace with H S L */
+  --chart-2: red; /*replace with H S L */
+  --chart-3: red; /*replace with H S L */
+  --chart-4: red; /*replace with H S L */
+  --chart-5: red; /*replace with H S L */
+
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-sm:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-md:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-lg:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-xl:
+    0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0),
+    0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type='search']::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {
+  }
+
+  .no-default-active-elevate {
+  }
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: -1;
+    /* sits behind content but above backdrop */
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: 999;
+    /* sits in front of content */
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
+
+:root {
+  --background: 210 40% 98%; --foreground: 222 47% 11%; --border: 214 25% 88%;
+  --card: 0 0% 100%; --card-foreground: 222 47% 11%; --card-border: 214 25% 88%;
+  --sidebar: 222 47% 11%; --sidebar-foreground: 210 40% 98%; --sidebar-border: 215 28% 20%;
+  --sidebar-primary: 199 89% 48%; --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 215 28% 20%; --sidebar-accent-foreground: 210 40% 98%; --sidebar-ring: 199 89% 48%;
+  --popover: 0 0% 100%; --popover-foreground: 222 47% 11%; --popover-border: 214 25% 88%;
+  --primary: 199 89% 48%; --primary-foreground: 0 0% 100%;
+  --secondary: 210 30% 94%; --secondary-foreground: 222 47% 11%;
+  --muted: 210 30% 94%; --muted-foreground: 215 16% 43%;
+  --accent: 199 89% 48%; --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%; --destructive-foreground: 0 0% 100%;
+  --input: 214 25% 88%; --ring: 199 89% 48%;
+  --chart-1: 199 89% 48%; --chart-2: 222 47% 11%; --chart-3: 164 40% 43%; --chart-4: 35 84% 57%; --chart-5: 215 16% 43%;
+  --app-font-sans: 'Manrope', sans-serif; --app-font-serif: Georgia, serif; --app-font-mono: 'Roboto Mono', monospace;
+}
+.dark {
+  --background: 222 47% 11%; --foreground: 210 40% 98%; --border: 215 28% 24%;
+  --card: 222 40% 14%; --card-foreground: 210 40% 98%; --card-border: 215 28% 24%;
+  --sidebar: 222 47% 11%; --sidebar-foreground: 210 40% 98%; --sidebar-border: 215 28% 20%;
+  --sidebar-primary: 199 89% 48%; --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 215 28% 20%; --sidebar-accent-foreground: 210 40% 98%; --sidebar-ring: 199 89% 48%;
+  --popover: 222 40% 14%; --popover-foreground: 210 40% 98%; --popover-border: 215 28% 24%;
+  --primary: 199 89% 48%; --primary-foreground: 0 0% 100%; --secondary: 215 28% 20%; --secondary-foreground: 210 40% 98%;
+  --muted: 215 28% 20%; --muted-foreground: 215 20% 68%; --accent: 199 89% 48%; --accent-foreground: 0 0% 100%;
+  --destructive: 0 62% 40%; --destructive-foreground: 0 0% 100%; --input: 215 28% 24%; --ring: 199 89% 48%;
+  --chart-1: 199 89% 58%; --chart-2: 210 40% 80%; --chart-3: 164 40% 55%; --chart-4: 35 84% 67%; --chart-5: 215 20% 68%;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #F8FAFC; color: #0F172A; font-family: 'Manrope', sans-serif; }
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.font-display { font-family: 'Oswald', sans-serif; }
+.mono { font-family: 'Roboto Mono', monospace; font-variant-numeric: tabular-nums; }
+.site-shell { overflow: hidden; }
+.topbar { height: 76px; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(20px,6vw,92px); background:#F8FAFC; border-bottom:1px solid #dbe4ec; }
+.brand { display:flex; align-items:center; gap:11px; color:#0F172A; text-decoration:none; font-weight:800; letter-spacing:-.05em; font-size:20px; }
+.brand-mark { width:35px; height:35px; color:#fff; display:grid; place-items:center; background:#0284C7; border-radius:10px 3px 10px 3px; font-family:'Oswald'; font-size:17px; }
+.brand small { display:block; color:#617184; letter-spacing:.12em; text-transform:uppercase; font-size:9px; margin-top:1px; font-weight:700; }
+.navlinks { display:flex; gap:32px; align-items:center; }
+.navlinks a { color:#475569; text-decoration:none; font-size:12px; font-weight:700; transition:color .2s; }
+.navlinks a:hover { color:#0284C7; }
+.top-cta,.button-primary { background:#0284C7; color:white; text-decoration:none; border:0; border-radius:4px; padding:14px 19px; font-weight:800; font-size:12px; cursor:pointer; transition:transform .2s,background .2s; display:inline-flex; align-items:center; justify-content:center; gap:9px; }
+.top-cta:hover,.button-primary:hover { background:#036b9f; transform:translateY(-2px); }
+.hero { min-height:620px; position:relative; background:#0F172A; color:white; display:grid; grid-template-columns:1.02fr .98fr; padding:76px clamp(22px,8vw,128px) 68px; align-items:center; isolation:isolate; }
+.hero:before { content:''; position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,rgba(15,23,42,.98) 0%,rgba(15,23,42,.93) 38%,rgba(15,23,42,.28) 100%),url('/aquabur55/images/drilling-yard.jpg') center 47%/cover; }
+.hero:after { content:''; position:absolute; z-index:-1; inset:0; opacity:.13; background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(90deg,black,transparent 80%); }
+.hero-copy { max-width:610px; animation:rise .7s both; }
+.eyebrow { display:inline-flex; align-items:center; gap:10px; color:#54c3f2; letter-spacing:.16em; text-transform:uppercase; font-size:10px; font-weight:800; }
+.eyebrow:before { content:''; width:25px; height:2px; background:#0284C7; }
+.hero h1 { font-family:'Oswald',sans-serif; text-transform:uppercase; font-weight:600; font-size:clamp(54px,7vw,94px); line-height:.98; letter-spacing:-.035em; margin:25px 0 20px; max-width:630px; }
+.hero h1 span { color:#38bdf8; }
+.hero-copy>p { color:#c7d3df; font-size:15px; line-height:1.8; max-width:470px; margin:0 0 29px; }
+.hero-actions { display:flex; gap:13px; flex-wrap:wrap; }
+.button-outline { border:1px solid #688096; background:rgba(15,23,42,.3); color:white; border-radius:4px; padding:13px 19px; font-size:12px; text-decoration:none; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; }
+.hero-stats { display:flex; margin-top:47px; gap:30px; }
+.hero-stat { border-left:2px solid #0284C7; padding-left:13px; }
+.hero-stat strong { display:block; font:600 24px 'Oswald'; }
+.hero-stat small { display:block; color:#9eacbc; margin-top:3px; font-size:10px; }
+.hero-aside { justify-self:end; align-self:end; border:1px solid #71829755; background:#0f172ad9; backdrop-filter:blur(8px); width:min(315px,100%); padding:20px; margin:0 1vw 12px 0; animation:rise .8s .16s both; }
+.aside-label { color:#91a3b7; letter-spacing:.16em; text-transform:uppercase; font-size:9px; font-weight:800; }
+.aside-row { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid #ffffff20; font-size:12px; color:#d6e2ec; }
+.aside-row strong { color:white; }
+.aside-note { color:#aab9c7; font-size:10px; line-height:1.6; margin-top:14px; }
+.section { padding:100px clamp(22px,8vw,128px); }
+.section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:40px; }
+.section-head h2 { font:600 clamp(38px,5vw,58px)/1.02 'Oswald'; text-transform:uppercase; letter-spacing:-.03em; color:#0F172A; margin:13px 0 0; max-width:650px; }
+.section-head p { color:#607084; font-size:13px; line-height:1.8; max-width:340px; margin:0 0 3px; }
+.calculator-section { background:#eaf2f7; }
+.calculator-layout { display:grid; grid-template-columns:1.2fr .8fr; border:1px solid #d3e0e8; background:#f8fafc; }
+.calc-controls { padding:clamp(22px,4vw,47px); }
+.control-block { margin-bottom:30px; }
+.control-label { display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; color:#26384a; margin-bottom:12px; }
+.control-label small { font-weight:600; color:#718096; font-size:10px; }
+.district-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.district-option { text-align:left; border:1px solid #d6e1e9; background:white; border-radius:3px; padding:13px 11px; cursor:pointer; color:#425466; font-size:11px; font-weight:700; min-height:57px; transition:.2s; }
+.district-option span { display:block; color:#8a99a8; font:10px 'Roboto Mono'; margin-top:6px; }
+.district-option.active { border-color:#0284C7; background:#e8f6fd; color:#075985; box-shadow:inset 0 0 0 1px #0284C7; }
+.range-row { display:flex; align-items:center; gap:17px; }
+input[type=range] { width:100%; accent-color:#0284C7; cursor:pointer; }
+.depth-value { min-width:88px; color:#0f172a; font:600 23px 'Oswald'; }
+.range-ends { display:flex; justify-content:space-between; color:#8594a4; font:10px 'Roboto Mono'; margin-top:6px; }
+.pipe-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pipe-card { border:1px solid #d6e1e9; background:white; padding:16px; text-align:left; cursor:pointer; }
+.pipe-card.active { border-color:#0284C7; box-shadow:inset 0 0 0 1px #0284C7; background:#f3fbff; }
+.pipe-card strong { display:block; color:#24384a; font-size:12px; }
+.pipe-card span { display:block; margin-top:7px; color:#64748b; font:11px 'Roboto Mono'; }
+.check-options { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+.check-option { display:flex; align-items:flex-start; gap:9px; background:white; border:1px solid #d6e1e9; padding:13px 10px; cursor:pointer; min-height:63px; }
+.check-option input { accent-color:#0284C7; margin:2px 0 0; }
+.check-option strong { display:block; font-size:10px; color:#26384a; }
+.check-option small { display:block; color:#718096; margin-top:5px; font:10px 'Roboto Mono'; white-space:nowrap; }
+.estimate-panel { padding:clamp(26px,4vw,47px); background:#0F172A; color:white; display:flex; flex-direction:column; justify-content:space-between; min-height:100%; }
+.estimate-topline { color:#9cacc0; font-size:10px; text-transform:uppercase; letter-spacing:.15em; font-weight:800; }
+.estimate-number { font:600 clamp(45px,5.3vw,66px)/1 'Oswald'; color:#fff; margin:17px 0 5px; white-space:nowrap; letter-spacing:-.03em; }
+.estimate-number span { color:#44bff2; font-size:.52em; vertical-align:top; }
+.estimate-caption { color:#98a9bb; font-size:10px; }
+.estimate-breakdown { border-top:1px solid #ffffff22; margin-top:28px; padding-top:17px; }
+.breakdown-line { display:flex; justify-content:space-between; gap:15px; color:#b5c3d0; font-size:11px; margin:0 0 13px; }
+.breakdown-line strong { color:#fff; font:11px 'Roboto Mono'; }
+.estimate-foot { color:#9cacc0; line-height:1.7; font-size:10px; margin:20px 0; }
+.estimate-panel .button-primary { width:100%; background:#fff; color:#0f172a; }
+.estimate-panel .button-primary:hover { background:#dff4ff; }
+.rig-section { background:#f8fafc; }
+.rig-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:20px; }
+.rig-main { position:relative; min-height:300px; color:white; padding:33px; background:linear-gradient(90deg,#0f172a 0%,#0f172ad9 50%,#0f172a66),url('/aquabur55/images/drilling-yard.jpg') center 50%/cover; display:flex; flex-direction:column; justify-content:space-between; }
+.rig-main h3,.rig-secondary h3 { font:600 32px 'Oswald'; text-transform:uppercase; margin:12px 0; }
+.rig-main p { color:#c3cfdb; font-size:12px; line-height:1.8; max-width:400px; margin:0; }
+.rig-tag { color:#6ed2fb; font:10px 'Roboto Mono'; letter-spacing:.08em; }
+.rig-specs { display:flex; gap:26px; margin-top:25px; }
+.rig-specs strong { display:block; font:600 20px 'Oswald'; }
+.rig-specs small { color:#9daebd; font-size:9px; }
+.rig-side { background:#eaf2f7; padding:27px; display:flex; flex-direction:column; justify-content:space-between; }
+.rig-secondary { border-bottom:1px solid #cdd9e2; padding-bottom:20px; margin-bottom:18px; }
+.rig-secondary:last-of-type { border:0; }
+.rig-secondary h3 { color:#0f172a; font-size:25px; margin:8px 0; }
+.rig-secondary p { color:#5b6b7b; font-size:11px; line-height:1.7; margin:0; }
+.rig-use { display:inline-flex; color:#036b9f; font-size:10px; font-weight:800; margin-top:9px; }
+.process-section { background:#0F172A; color:white; }
+.process-section .section-head h2 { color:white; }
+.process-section .section-head p { color:#a9b7c5; }
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid #ffffff2a; }
+.process-step { padding:23px 21px 20px 0; border-right:1px solid #ffffff20; margin-right:23px; min-height:205px; }
+.process-step:last-child { border:0; margin-right:0; }
+.step-index { color:#47bdea; font:12px 'Roboto Mono'; }
+.step-icon { color:#47bdea; margin:28px 0 17px; }
+.process-step h3 { font:600 18px 'Oswald'; text-transform:uppercase; margin:0 0 9px; }
+.process-step p { color:#a9b7c5; font-size:11px; line-height:1.75; margin:0; }
+.passport { margin-top:48px; background:#f4f8fb; color:#0f172a; display:grid; grid-template-columns:.7fr 1.3fr; align-items:center; gap:30px; padding:29px 34px; position:relative; }
+.passport:after { content:'ПАСПОРТ'; position:absolute; right:25px; top:18px; color:#d5e0e7; font:600 45px 'Oswald'; letter-spacing:.05em; }
+.passport h3 { font:600 26px 'Oswald'; text-transform:uppercase; margin:0 0 8px; position:relative; z-index:1; }
+.passport p { color:#667789; font-size:11px; line-height:1.7; margin:0; position:relative; z-index:1; }
+.passport ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 22px; position:relative; z-index:1; }
+.passport li { color:#314458; font-size:10px; display:flex; gap:8px; align-items:center; }
+.passport li:before { content:'+'; display:grid; place-items:center; color:white; background:#0284C7; width:16px; height:16px; border-radius:50%; font-weight:800; }
+.areas-section { background:#eaf2f7; }
+.areas-layout { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:45px; }
+.areas-copy h2 { font:600 clamp(40px,5vw,58px)/1 'Oswald'; text-transform:uppercase; margin:12px 0 17px; }
+.areas-copy p { color:#5e7081; font-size:12px; line-height:1.85; max-width:440px; }
+.areas-list { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:25px; }
+.area-chip { background:#f8fafc; border:1px solid #d4e0e8; padding:13px 14px; font-size:10px; font-weight:800; color:#314458; }
+.area-chip span { display:block; color:#0284C7; font:10px 'Roboto Mono'; margin-top:6px; }
+.map-graphic { background:#d9e7ef; min-height:330px; position:relative; overflow:hidden; display:grid; place-items:center; border:1px solid #c5d7e2; }
+.map-graphic:before,.map-graphic:after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(33deg,transparent 0 45px,#ffffff78 46px 48px),repeating-linear-gradient(-22deg,transparent 0 75px,#b4cbd9aa 76px 78px); }
+.map-graphic:after { background:radial-gradient(ellipse at 54% 47%,#0284c744,transparent 10%,transparent 100%); }
+.map-center { position:relative; z-index:1; display:grid; place-items:center; background:#0f172a; color:#fff; width:75px; height:75px; border-radius:50%; font:600 18px 'Oswald'; box-shadow:0 0 0 11px #0284c733,0 0 0 23px #0284c71c; }
+.map-label { position:absolute; z-index:2; font:10px 'Roboto Mono'; color:#385165; background:#f8fafce6; padding:6px 8px; }
+.map-label.one { top:19%; left:17%; }.map-label.two { top:36%; right:13%; }.map-label.three { bottom:20%; left:13%; }.map-label.four { bottom:17%; right:16%; }
+.lead-section { background:#f8fafc; padding-bottom:87px; }
+.lead-layout { display:grid; grid-template-columns:.8fr 1.2fr; border:1px solid #d7e2e9; }
+.lead-copy { background:#0F172A; color:#fff; padding:clamp(25px,4vw,48px); }
+.lead-copy h2 { font:600 clamp(39px,4.8vw,56px)/1 'Oswald'; text-transform:uppercase; margin:18px 0 13px; }
+.lead-copy p { color:#aab8c7; font-size:12px; line-height:1.8; max-width:340px; }
+.lead-reassurance { margin-top:38px; display:grid; gap:14px; color:#d7e1e9; font-size:10px; }
+.lead-reassurance div { display:flex; gap:10px; align-items:center; }
+.lead-reassurance b { color:#43bce9; font:12px 'Roboto Mono'; }
+.lead-form { padding:clamp(24px,4vw,46px); background:#fff; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.field { display:flex; flex-direction:column; gap:7px; }
+.field.full { grid-column:1/-1; }
+.field label,.form-label { color:#314458; font-size:10px; font-weight:800; }
+.field input,.field select { width:100%; height:44px; border:1px solid #d3dfe7; background:#f9fbfc; padding:0 12px; outline:0; color:#1e3448; font-size:12px; border-radius:2px; }
+.field input:focus,.field select:focus { border-color:#0284C7; box-shadow:0 0 0 2px #0284c71e; }
+.contact-options { display:flex; gap:8px; margin-top:9px; }
+.contact-choice { border:1px solid #d3dfe7; background:#f9fbfc; padding:11px 15px; color:#44596b; font-size:10px; font-weight:800; cursor:pointer; }
+.contact-choice.active { color:#036b9f; border-color:#0284C7; background:#ecf8fd; }
+.privacy-line { grid-column:1/-1; display:flex; gap:9px; align-items:flex-start; color:#708092; font-size:10px; line-height:1.6; margin-top:2px; }
+.privacy-line input { accent-color:#0284C7; margin:2px 0 0; }
+.text-button { color:#0284C7; text-decoration:underline; background:none; border:0; padding:0; font-size:inherit; cursor:pointer; }
+.form-error { color:#b42318; font-size:11px; grid-column:1/-1; background:#fff1f0; padding:10px; }
+.submit-row { grid-column:1/-1; display:flex; align-items:center; gap:14px; margin-top:3px; }
+.submit-row .button-primary { min-width:190px; }
+.form-note { color:#8997a5; font-size:9px; line-height:1.5; }
+.success-state { padding:clamp(25px,4vw,46px); background:white; min-height:100%; display:flex; flex-direction:column; justify-content:center; }
+.success-mark { width:44px; height:44px; display:grid; place-items:center; color:white; background:#0786bd; border-radius:50%; font-size:22px; margin-bottom:18px; }
+.success-state h3 { font:600 32px 'Oswald'; text-transform:uppercase; margin:0 0 10px; }
+.success-state p { color:#64748b; font-size:12px; line-height:1.8; max-width:480px; }
+.fallback-box { background:#eff7fb; border-left:3px solid #0284C7; padding:15px; margin:15px 0; }
+.fallback-box p { margin:0 0 12px; font-size:11px; }
+.success-actions { display:flex; flex-wrap:wrap; gap:9px; }
+.button-secondary { border:1px solid #cbd8e2; background:#fff; padding:12px 14px; color:#24384a; cursor:pointer; font-size:10px; font-weight:800; display:inline-flex; align-items:center; gap:7px; }
+.footer { background:#0b1220; color:#d5e0e9; padding:30px clamp(22px,8vw,128px) 38px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.footer small { color:#8b9bad; font-size:9px; line-height:1.6; }
+.footer button { color:#aebdca; background:none; border:0; text-decoration:underline; font-size:10px; cursor:pointer; }
+.mobile-actions { display:none; }
+.modal-backdrop { position:fixed; inset:0; z-index:20; background:#08111dd9; display:grid; place-items:center; padding:20px; animation:fade .15s ease-out; }
+.privacy-modal { max-width:560px; width:100%; background:#f8fafc; padding:30px; box-shadow:0 20px 70px #0005; position:relative; }
+.privacy-modal h2 { font:600 29px 'Oswald'; text-transform:uppercase; margin:0 0 14px; }
+.privacy-modal p { color:#596b7c; font-size:12px; line-height:1.8; }
+.draft-alert { color:#7b4d00!important; background:#fff3d3; border-left:3px solid #e6a300; padding:12px 14px; }
+.modal-close { position:absolute; top:15px; right:15px; border:0; background:none; cursor:pointer; color:#526476; font-size:22px; }
+@keyframes rise { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fade { from { opacity:0; } to { opacity:1; } }
+@media(max-width:900px) {
+ .navlinks { gap:16px; }.hero { padding:64px 6vw; grid-template-columns:1fr .7fr; }.hero h1 { font-size:68px; }
+ .section { padding:78px 6vw; }.calculator-layout { grid-template-columns:1fr; }.estimate-panel { min-height:350px; }
+ .rig-grid { grid-template-columns:1fr; }.areas-layout { gap:24px; }.process-step { margin-right:13px; padding-right:13px; }
+}
+@media(max-width:680px) {
+ .topbar { height:65px; padding:0 18px; }.navlinks { display:none; }.top-cta { padding:11px 13px; font-size:10px; }
+ .hero { min-height:unset; grid-template-columns:1fr; padding:62px 22px 36px; }.hero:before { background:linear-gradient(90deg,rgba(15,23,42,.98),rgba(15,23,42,.72)),url('/aquabur55/images/drilling-yard.jpg') center/cover; }
+ .hero h1 { font-size:clamp(54px,16vw,77px); margin:19px 0 15px; }.hero-copy>p { font-size:13px; }.hero-stats { gap:19px; margin-top:32px; }.hero-stat strong { font-size:20px; }.hero-aside { justify-self:stretch; width:auto; margin:35px 0 0; }
+ .section { padding:65px 21px; }.section-head { display:block; margin-bottom:27px; }.section-head h2 { font-size:43px; }.section-head p { margin-top:13px; }
+ .district-grid { grid-template-columns:1fr 1fr; }.district-option { min-height:62px; }.check-options { grid-template-columns:1fr; }.check-option { min-height:0; padding:11px; }
+ .estimate-number { font-size:55px; }.pipe-card { padding:13px 10px; }.pipe-card strong { font-size:11px; }
+ .rig-main { min-height:310px; padding:25px; }.rig-specs { gap:15px; }.rig-side { padding:23px; }
+ .process-grid { grid-template-columns:1fr 1fr; }.process-step { border-right:0; border-bottom:1px solid #ffffff20; margin:0; padding:20px 14px 21px 0; min-height:190px; }.process-step:nth-child(odd) { border-right:1px solid #ffffff20; margin-right:15px; }.process-step:nth-child(even) { padding-left:15px; }
+ .passport { grid-template-columns:1fr; padding:22px; gap:20px; }.passport:after { font-size:30px; right:15px; }.passport ul { grid-template-columns:1fr 1fr; gap:11px 8px; }.passport li { font-size:9px; }
+ .areas-layout { grid-template-columns:1fr; }.map-graphic { min-height:280px; }.areas-list { gap:8px; }.area-chip { padding:11px 9px; font-size:9px; }
+ .lead-layout { grid-template-columns:1fr; }.lead-copy { padding:28px 24px; }.lead-form { padding:24px 19px; }.form-grid { grid-template-columns:1fr; }.field.full,.privacy-line,.submit-row,.form-error { grid-column:auto; }.submit-row { flex-direction:column; align-items:stretch; }.submit-row .button-primary { width:100%; }
+ .footer { padding:25px 22px 92px; align-items:flex-start; flex-direction:column; }.mobile-actions { position:fixed; z-index:10; bottom:0; left:0; right:0; display:grid; grid-template-columns:.8fr 1.35fr .8fr; gap:6px; padding:10px 9px max(10px,env(safe-area-inset-bottom)); background:#f8fafcf2; border-top:1px solid #d6e1e9; backdrop-filter:blur(12px); }
+ .mobile-actions button { height:46px; border-radius:3px; font-size:10px; font-weight:800; cursor:pointer; padding:0 4px; line-height:1.2; }.mobile-secondary { border:1px solid #b9c9d5; background:#fff; color:#0f172a; }.mobile-primary { border:0; background:#0284C7; color:#fff; }
+ .privacy-modal { padding:25px 20px; }.privacy-modal h2 { font-size:25px; }
+}

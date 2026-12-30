@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/aquabur55/"
+title = "АкваБур 55"
+description = "Флагманский лендинг для буровой компании в Омске: интерактивный расчет скважины, описание техники и прием заявок."
+version = "1.0.0"
+id = "artifacts/aquabur55"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/aquabur55/" ]
+localPort = 21451
+
+[services.development]
+run = "pnpm --filter @workspace/aquabur55 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/aquabur55", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/aquabur55/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21451"
+BASE_PATH = "/aquabur55/"
